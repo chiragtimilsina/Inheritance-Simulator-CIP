@@ -1,6 +1,7 @@
 print("-------INHERITANCE SIMULATOR-------")
 
 def monohybrid_cross(allele_father, allele_mother):
+#the if conditions are accounting for all possible combinations for a monohybrid cross
     if allele_father == "AA" and allele_mother == "AA":
         return "100% AA"
     elif (allele_father == "AA" and allele_mother == "Aa") or (allele_father == "Aa" and allele_mother == "AA"):
@@ -17,31 +18,27 @@ def monohybrid_cross(allele_father, allele_mother):
         return "Invalid input"
 
 def dihybrid_cross(allele_father, allele_mother):
-    if allele_father == "AABB" and allele_mother == "AABB":
-        return "100% AABB"
-    elif (allele_father == "AABB" and allele_mother == "AaBb") or (allele_father == "AaBb" and allele_mother == "AABB"):
-        return "50% AABB, 50% AaBb"
-    elif (allele_father == "AABB" and allele_mother == "aabb") or (allele_father == "aabb" and allele_mother == "AABB"):
-        return "100% AaBb"
-    elif allele_father == "AaBb" and allele_mother == "AaBb":
-        return "25% AABB, 50% AaBb, 25% aabb"
-    elif (allele_father == "AaBb" and allele_mother == "aabb") or (allele_father == "aabb" and allele_mother == "AaBb"):
-        return "50% AaBb, 50% aabb"
-    elif allele_father == "aabb" and allele_mother == "aabb":
-        return "100% aabb"
-    else:
-        return "Invalid input"
+    pass
+
+def codominance(allele_father, allele_mother):
+    pass
+
+def sex_linked(allele_father, allele_mother):
+    pass
+
+def epistasis(allele_father, allele_mother): 
+    pass
+    
 
 allele_father = input("Enter the alleles of the father: ")
 allele_mother = input("Enter the alleles of the mother: ")
 
-pattern = input("Enter the inheritance pattern (monohybrid/dihybrid): ")
-if pattern == "monohybrid":
+pattern = input("Select inheritance type: 1. Monohybrid 2. Dihybrid 3. Codominance (e.g. ABO blood type) 4. Sex-linked (X-linked recessive) 5. Epistasis (enter 1, 2, 3 or 4) ")
+
+if pattern == "1":
     monohybrid_cross(allele_father, allele_mother)
     print(monohybrid_cross(allele_father, allele_mother))
-elif pattern == "dihybrid":
-    dihybrid_cross(allele_father, allele_mother)
-    print(dihybrid_cross(allele_father, allele_mother))
+
 else:
     print("Invalid inheritance pattern")
 
